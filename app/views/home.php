@@ -40,26 +40,29 @@
 <section id="nouveautes" style="max-width:1280px;margin:0 auto;padding:96px 40px 40px">
 <h2 style="margin:0 0 56px;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:52px;letter-spacing:-.02em">Les nouveautés</h2>
 
-<div id="femmes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px;padding:40px 0;border-top:1.5px solid #1F1B16">
-<div style="display:flex;flex-direction:column;gap:14px"><h3 style="margin:0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;font-size:40px">Femmes</h3><p style="margin:0;color:#4A433A;font-size:15px">Des détails soignés, du jour au soir.</p><a href="#" style="font-weight:700;border-bottom:2px solid #1F1B16;align-self:flex-start;padding:6px 0;font-size:14px">Tout voir</a></div>
-<a href="#" style="display:flex;flex-direction:column;gap:10px"><img src="assets/images/women-01.jpg" alt="New Green Jacket" style="width:100%;aspect-ratio:370/390;object-fit:cover;border-radius:6px"><span style="display:flex;justify-content:space-between;gap:12px"><span style="font-family:'Fraunces',Georgia,serif;font-size:20px">New Green Jacket</span><span style="font-weight:700">$75.00</span></span></a>
-<a href="#" style="display:flex;flex-direction:column;gap:10px"><img src="assets/images/women-02.jpg" alt="Classic Dress" style="width:100%;aspect-ratio:370/390;object-fit:cover;border-radius:6px"><span style="display:flex;justify-content:space-between;gap:12px"><span style="font-family:'Fraunces',Georgia,serif;font-size:20px">Classic Dress</span><span style="font-weight:700">$45.00</span></span></a>
-<a href="#" style="display:flex;flex-direction:column;gap:10px"><img src="assets/images/women-03.jpg" alt="Spring Collection" style="width:100%;aspect-ratio:370/390;object-fit:cover;border-radius:6px"><span style="display:flex;justify-content:space-between;gap:12px"><span style="font-family:'Fraunces',Georgia,serif;font-size:20px">Spring Collection</span><span style="font-weight:700">$130.00</span></span></a>
-</div>
+<?php foreach ($categories as $i => $cat): ?>
+  <?php if (empty($cat['produits'])) continue; ?>
+  <div id="categorie-<?= (int) $cat['id'] ?>"
+       style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px;padding:40px 0;border-top:1.5px solid #1F1B16<?= $i === array_key_last($categories) ? ';border-bottom:1.5px solid #1F1B16' : '' ?>">
 
-<div id="hommes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px;padding:40px 0;border-top:1.5px solid #1F1B16">
-<div style="display:flex;flex-direction:column;gap:14px"><h3 style="margin:0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;font-size:40px">Hommes</h3><p style="margin:0;color:#4A433A;font-size:15px">Des basiques solides et quelques audaces.</p><a href="#" style="font-weight:700;border-bottom:2px solid #1F1B16;align-self:flex-start;padding:6px 0;font-size:14px">Tout voir</a></div>
-<a href="#" style="display:flex;flex-direction:column;gap:10px"><img src="assets/images/men-01.jpg" alt="Classic Spring" style="width:100%;aspect-ratio:370/390;object-fit:cover;border-radius:6px"><span style="display:flex;justify-content:space-between;gap:12px"><span style="font-family:'Fraunces',Georgia,serif;font-size:20px">Classic Spring</span><span style="font-weight:700">$120.00</span></span></a>
-<a href="#" style="display:flex;flex-direction:column;gap:10px"><img src="assets/images/men-02.jpg" alt="Air Force 1 X" style="width:100%;aspect-ratio:370/390;object-fit:cover;border-radius:6px"><span style="display:flex;justify-content:space-between;gap:12px"><span style="font-family:'Fraunces',Georgia,serif;font-size:20px">Air Force 1 X</span><span style="font-weight:700">$90.00</span></span></a>
-<a href="#" style="display:flex;flex-direction:column;gap:10px"><img src="assets/images/men-03.jpg" alt="Love Nana '20" style="width:100%;aspect-ratio:370/390;object-fit:cover;border-radius:6px"><span style="display:flex;justify-content:space-between;gap:12px"><span style="font-family:'Fraunces',Georgia,serif;font-size:20px">Love Nana ‘20</span><span style="font-weight:700">$150.00</span></span></a>
-</div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h3 style="margin:0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;font-size:40px"><?= htmlspecialchars($cat['nom']) ?></h3>
+      <p style="margin:0;color:#4A433A;font-size:15px"><?= htmlspecialchars($cat['description']) ?></p>
+      <a href="/categorie/<?= (int) $cat['id'] ?>" style="font-weight:700;border-bottom:2px solid #1F1B16;align-self:flex-start;padding:6px 0;font-size:14px">Tout voir</a>
+    </div>
 
-<div id="enfants" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px;padding:40px 0;border-top:1.5px solid #1F1B16;border-bottom:1.5px solid #1F1B16">
-<div style="display:flex;flex-direction:column;gap:14px"><h3 style="margin:0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;font-size:40px">Enfants</h3><p style="margin:0;color:#4A433A;font-size:15px">Confortable, résistant, prêt pour la récré.</p><a href="#" style="font-weight:700;border-bottom:2px solid #1F1B16;align-self:flex-start;padding:6px 0;font-size:14px">Tout voir</a></div>
-<a href="#" style="display:flex;flex-direction:column;gap:10px"><img src="assets/images/kid-01.jpg" alt="School Collection" style="width:100%;aspect-ratio:370/390;object-fit:cover;border-radius:6px"><span style="display:flex;justify-content:space-between;gap:12px"><span style="font-family:'Fraunces',Georgia,serif;font-size:20px">School Collection</span><span style="font-weight:700">$80.00</span></span></a>
-<a href="#" style="display:flex;flex-direction:column;gap:10px"><img src="assets/images/kid-02.jpg" alt="Summer Cap" style="width:100%;aspect-ratio:370/390;object-fit:cover;border-radius:6px"><span style="display:flex;justify-content:space-between;gap:12px"><span style="font-family:'Fraunces',Georgia,serif;font-size:20px">Summer Cap</span><span style="font-weight:700">$12.00</span></span></a>
-<a href="#" style="display:flex;flex-direction:column;gap:10px"><img src="assets/images/kid-03.jpg" alt="Classic Kid" style="width:100%;aspect-ratio:370/390;object-fit:cover;border-radius:6px"><span style="display:flex;justify-content:space-between;gap:12px"><span style="font-family:'Fraunces',Georgia,serif;font-size:20px">Classic Kid</span><span style="font-weight:700">$30.00</span></span></a>
-</div>
+    <?php foreach ($cat['produits'] as $p): ?>
+      <a href="/produit/<?= (int) $p['id'] ?>" style="display:flex;flex-direction:column;gap:10px">
+        <img src="/<?= htmlspecialchars($p['photo']) ?>" alt="<?= htmlspecialchars($p['nom']) ?>"
+             style="width:100%;aspect-ratio:370/390;object-fit:cover;border-radius:6px">
+        <span style="display:flex;justify-content:space-between;gap:12px">
+          <span style="font-family:'Fraunces',Georgia,serif;font-size:20px"><?= htmlspecialchars($p['nom']) ?></span>
+          <span style="font-weight:700">$<?= number_format($p['prix'], 2, '.', '') ?></span>
+        </span>
+      </a>
+    <?php endforeach; ?>
+  </div>
+<?php endforeach; ?>
 </section>
 
 <section style="max-width:1280px;margin:0 auto;padding:72px 40px">
